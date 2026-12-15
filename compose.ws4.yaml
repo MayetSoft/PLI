@@ -1,0 +1,49 @@
+# ws4 (MayetCo-fr/infrastructure, servers/ws4/): served by the shared Caddy on
+# the external network `edge`, where there is no Traefik. Used together with
+# docker-compose.yml, through COMPOSE_FILE in .env:
+#
+#   COMPOSE_FILE=docker-compose.yml:compose.ws4.yaml
+#
+# Caddy reaches the web service as `pli-app` on `edge` (servers/ws4/edge/sites/
+# pli.caddy). The scheduler serves nothing, so it stays on the stack's own
+# network and only reaches out to the mail provider.
+#
+# The invariants of docker-compose.yml hold here, translated for ws4:
+#   - pli-data is excluded from every backup of ws4. A backup is a crush graph
+#     that survived the reveal.
+#   - Caddy writes no access log for this site: the shared Caddy logs none
+#     unless a site asks, and pli.caddy does not.
+
+services:
+  pli:
+    build:
+      args:
+        # Baked into the image for /transparency. ws4's deploy script writes the
+        # deployed commit here (VARIABLE_COMMIT=PLI_BUILD_COMMIT).
+        BUILD_COMMIT: ${PLI_BUILD_COMMIT:-}
+    # Traefik's labels mean nothing on ws4.
+    labels: !reset []
+    environment:
+      # Read by the app (pli/config.py) but not passed by docker-compose.yml.
+      PLI_SOURCE_URL: ${PLI_SOURCE_URL:-https://github.com/MayetSoft/PLI}
+      PLI_IMAGE_DIGEST: ${PLI_IMAGE_DIGEST:-}
+      PLI_CANARY_UPDATED: ${PLI_CANARY_UPDATED:-}
+      PLI_TRANSPARENCY_REQUESTS: ${PLI_TRANSPARENCY_REQUESTS:-0}
+    networks: !override
+      edge:
+        aliases: [pli-app]
+    mem_limit: 256m
+
+  pli-scheduler:
+    build:
+      args:
+        BUILD_COMMIT: ${PLI_BUILD_COMMIT:-}
+    networks: !override
+      default: {}
+    mem_limit: 256m
+
+networks:
+  edge:
+    external: true
+  # docker-compose.yml's network for Traefik, unused here.
+  traefik: !reset {}

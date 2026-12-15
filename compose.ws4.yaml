@@ -29,6 +29,13 @@ services:
       PLI_IMAGE_DIGEST: ${PLI_IMAGE_DIGEST:-}
       PLI_CANARY_UPDATED: ${PLI_CANARY_UPDATED:-}
       PLI_TRANSPARENCY_REQUESTS: ${PLI_TRANSPARENCY_REQUESTS:-0}
+      # The rate limits key on the client's address (request.client.host).
+      # uvicorn only believes X-Forwarded-For from FORWARDED_ALLOW_IPS, by
+      # default 127.0.0.1, and Caddy reaches this container from ws4's `edge`
+      # network: without this, every visitor would be Caddy, and the whole
+      # site would share one budget of 5 sign-ups an hour. Caddy sets the
+      # header itself and ignores one sent by a visitor.
+      FORWARDED_ALLOW_IPS: ${PLI_FORWARDED_ALLOW_IPS:-10.20.1.0/24}
     networks: !override
       edge:
         aliases: [pli-app]

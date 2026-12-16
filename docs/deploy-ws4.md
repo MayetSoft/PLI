@@ -19,7 +19,7 @@ From `.env.example`, with:
 | `PLI_HOST` | `pli.pm` |
 | `PLI_PEPPER` | `python3 -c "import secrets; print(secrets.token_hex(32))"`, once, kept nowhere else |
 | `PLI_COHORT_ID` | the default community's id, created below |
-| `PLI_SMTP_*` | Scaleway Transactional Email (TEM), message retention disabled (HANDOFF §4, §7): host `smtp.tem.scaleway.com`, user and password from the TEM console |
+| `PLI_SMTP_*` | Scaleway Transactional Email (TEM), message retention disabled (HANDOFF §4, §7): host `smtp.tem.scaleway.com`, port 587; user = the Scaleway Project ID of the TEM domain, password = an IAM API secret key allowed to send with TEM |
 | `PLI_MAIL_FROM` | an address at `pli.pm`, the domain verified in TEM |
 | `PLI_MAIL_WEBHOOK_TOKEN` | `python3 -c "import secrets; print(secrets.token_hex(32))"` |
 | `PLI_COMPANY_*` | the legal identity shown on `/legal/*` |

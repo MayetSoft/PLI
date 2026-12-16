@@ -123,9 +123,9 @@ CREATE TABLE rounds (
 );
 
 CREATE TABLE cohorts (
-  id            TEXT PRIMARY KEY,      -- e.g. 'iut-mmi-2026'
+  id            TEXT PRIMARY KEY,      -- e.g. 'campus-2027'
   label         TEXT NOT NULL,
-  email_domains TEXT NOT NULL,         -- JSON array, e.g. ["etu.uca.fr"]
+  email_domains TEXT NOT NULL,         -- JSON array, e.g. ["students.example.edu"]
   min_cohort    INTEGER NOT NULL DEFAULT 100
 );
 

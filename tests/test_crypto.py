@@ -7,7 +7,7 @@ from pli.crypto import KeyStore, handle, new_round_key, seal, unseal
 
 def test_seal_unseal_round_trip():
     key = new_round_key()
-    for plaintext in ("alice@example.edu", "élodie@etu.uca.fr", "x@y.z"):
+    for plaintext in ("alice@example.edu", "élodie@students.example.edu", "x@y.z"):
         assert unseal(key, seal(key, plaintext)) == plaintext
 
 

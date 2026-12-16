@@ -234,7 +234,7 @@ exactly as v1 did and the landing page lives at `/about`.
 cp .env.example .env   # fill in pepper, cohort, host, SMTP
 docker compose up -d --build
 docker compose exec pli python -m pli.cli create-cohort \
-    --id iut-mmi-2026 --label "IUT MMI 2026" --domains etu.uca.fr --min-cohort 100
+    --id campus-2027 --label "Campus 2027" --domains students.example.edu --min-cohort 100
 ```
 
 ## Operational invariants — not optional

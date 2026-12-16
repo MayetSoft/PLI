@@ -3,8 +3,8 @@
     python -m pli.cli init-db
 
     # A weekly community (the original product):
-    python -m pli.cli create-cohort --id iut-mmi-2026 --label "IUT MMI 2026" \
-        --domains etu.uca.fr --min-cohort 100
+    python -m pli.cli create-cohort --id campus-2027 --label "Campus 2027" \
+        --domains students.example.edu --min-cohort 100
 
     # An event with its own timeline (a conference, a speed-dating night):
     python -m pli.cli create-event --id devconf-2026 --label "DevConf 2026" \

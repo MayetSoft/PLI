@@ -18,7 +18,7 @@ locals_st = st.text(alphabet=LOCAL_CHARS, min_size=1, max_size=20)
 segments_st = st.lists(
     st.text(alphabet=LOCAL_CHARS, min_size=1, max_size=6), min_size=2, max_size=4
 )
-domains_st = st.sampled_from(["example.edu", "etu.uca.fr", "mail.example.org"])
+domains_st = st.sampled_from(["example.edu", "students.example.edu", "mail.example.org"])
 tags_st = st.text(alphabet=LOCAL_CHARS + ".", min_size=0, max_size=10)
 
 

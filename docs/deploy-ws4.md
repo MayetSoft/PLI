@@ -6,7 +6,7 @@ ws4 is MayetSoft's shared production server (MayetCo-fr/infrastructure, `servers
 
 `docker-compose.yml` plus `compose.ws4.yaml`, chosen by `COMPOSE_FILE` in `.env`:
 
-- **`pli`**, the web app, joins the external `edge` network as `pli-app`; Caddy proxies `pli.pm` to `pli-app:8000`; `www.pli.pm` and the earlier `pli.mayetsoft.fr` redirect to it.
+- **`pli`**, the web app, joins the external `edge` network as `pli-app`; Caddy proxies `pli.pm` to `pli-app:8000`; `www.pli.pm` redirects to it.
 - **`pli-scheduler`** runs the minute tick (open, close, reveal) on the stack's own network.
 - **`pli-data`**, one SQLite volume shared by both.
 

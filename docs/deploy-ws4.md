@@ -1,12 +1,12 @@
 # Running PLI on ws4
 
-ws4 is MayetSoft's shared production server (MayetCo-fr/infrastructure, `servers/ws4/`). PLI runs there at `pli.mayetsoft.fr`, behind the shared Caddy, and is deployed from the `prod` branch by ws4's deploy script. The server-side steps (clone, `/etc/deploy/pli.conf`, Caddy site) are in that repository's runbook, `docs/runbooks/deploiement-ws4.md`. This page is what PLI itself needs.
+ws4 is MayetSoft's shared production server (MayetCo-fr/infrastructure, `servers/ws4/`). PLI runs there at `pli.pm`, its own domain for the site and the mail, behind the shared Caddy, and is deployed from the `prod` branch by ws4's deploy script. The server-side steps (clone, `/etc/deploy/pli.conf`, Caddy site) are in that repository's runbook, `docs/runbooks/deploiement-ws4.md`. This page is what PLI itself needs.
 
 ## The stack
 
 `docker-compose.yml` plus `compose.ws4.yaml`, chosen by `COMPOSE_FILE` in `.env`:
 
-- **`pli`**, the web app, joins the external `edge` network as `pli-app`; Caddy proxies `pli.mayetsoft.fr` to `pli-app:8000`.
+- **`pli`**, the web app, joins the external `edge` network as `pli-app`; Caddy proxies `pli.pm` to `pli-app:8000`; `www.pli.pm` and the earlier `pli.mayetsoft.fr` redirect to it.
 - **`pli-scheduler`** runs the minute tick (open, close, reveal) on the stack's own network.
 - **`pli-data`**, one SQLite volume shared by both.
 
@@ -16,10 +16,11 @@ From `.env.example`, with:
 
 | Variable | Value |
 |---|---|
-| `PLI_HOST` | `pli.mayetsoft.fr` |
+| `PLI_HOST` | `pli.pm` |
 | `PLI_PEPPER` | `python3 -c "import secrets; print(secrets.token_hex(32))"`, once, kept nowhere else |
 | `PLI_COHORT_ID` | the default community's id, created below |
-| `PLI_SMTP_*`, `PLI_MAIL_FROM` | the dedicated transactional provider, retention disabled (HANDOFF §4, §7) |
+| `PLI_SMTP_*` | Scaleway Transactional Email (TEM), message retention disabled (HANDOFF §4, §7): host `smtp.tem.scaleway.com`, user and password from the TEM console |
+| `PLI_MAIL_FROM` | an address at `pli.pm`, the domain verified in TEM |
 | `PLI_MAIL_WEBHOOK_TOKEN` | `python3 -c "import secrets; print(secrets.token_hex(32))"` |
 | `PLI_COMPANY_*` | the legal identity shown on `/legal/*` |
 | `COMPOSE_FILE` | `docker-compose.yml:compose.ws4.yaml` (uncomment) |
